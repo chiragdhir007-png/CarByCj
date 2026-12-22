@@ -8,6 +8,29 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
+  var gallery = $('#delivery-photos');
+  if (gallery) {
+    var toggle = $('.delivery-head button');
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var track = $('.delivery-track', gallery);
+    var copy = track.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    function syncGallery() {
+      toggle.hidden = motion.matches;
+      gallery.classList.toggle('moving', !motion.matches);
+      if (motion.matches) copy.remove();
+      else {
+        gallery.scrollLeft = 0;
+        track.appendChild(copy);
+      }
+    }
+    toggle.addEventListener('click', function () {
+      toggle.textContent = gallery.classList.toggle('paused') ? 'Play photos' : 'Pause photos';
+    });
+    syncGallery();
+    motion.addEventListener('change', syncGallery);
+  }
+
   /* ---------- Small page bits ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
