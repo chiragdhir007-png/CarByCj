@@ -307,12 +307,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .bento-hero:hover { border-color: var(--night); }
 .bento-hero h3 { color: #fff; font-size: 1.625rem; margin-bottom: 10px; }
 .bento-hero p { color: var(--on-night-muted); font-size: 1rem; margin-bottom: 18px; max-width: 30rem; }
-.bento-hero::before { content: ""; position: absolute; width: 380px; height: 380px; right: -120px; top: -140px; background: radial-gradient(circle, rgba(43, 182, 115, .22), transparent 65%); }
-.bars { position: relative; height: 120px; display: flex; align-items: flex-end; gap: 8px; margin-bottom: auto; padding-bottom: 32px; box-sizing: content-box; }
-.bars i { flex: 1; border-radius: 8px 8px 3px 3px; background: rgba(255, 255, 255, .1); }
-.bars i:nth-child(1) { height: 22%; } .bars i:nth-child(2) { height: 30%; } .bars i:nth-child(3) { height: 28%; }
-.bars i:nth-child(4) { height: 44%; } .bars i:nth-child(5) { height: 58%; } .bars i:nth-child(6) { height: 74%; }
-.bars i:nth-child(7) { height: 100%; background: var(--accent); }
 .bento-wide { display: flex; flex-direction: column; gap: 4px; }
 .bento-wide .b-icon { margin-bottom: 16px; }
 .bento-wide .btn { margin-top: 16px; align-self: flex-start; }
@@ -788,7 +782,6 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
   .step-top { margin-bottom: 18px; }
   .bento { gap: 10px; }
   .bento-hero { min-height: 0; padding: 24px; }
-  .bars { height: 84px; padding-bottom: 24px; }
   .bento-card:not(.bento-hero):not(.bento-wide) { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start; padding: 18px; }
   .bento-card:not(.bento-hero):not(.bento-wide) .b-icon { margin: 0; grid-row: span 2; }
   .bento-wide { padding: 18px; }
@@ -1088,3 +1081,15 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
 .choice-tiles .ct-sub { color: var(--muted); font-weight: 500; font-size: .8125rem; }
 @media (min-width: 560px) { .choice-tiles .vtile > span { min-height: 96px; } }
 .choice-tiles .vtile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.bento .bento-hero {
+  background: linear-gradient(transparent 27%, rgba(5,22,46,.86) 63%, #061931 100%),
+              var(--night) url("../img/pickup.jpg") center top / cover no-repeat;
+  min-height: 440px;
+  padding-top: 220px;
+}
+.bento-hero p { color: white; margin: 0; }
+.faq-photo { display:block; width:100%; max-width:480px; height:auto; margin-top:28px; border-radius:var(--r-xl); }
+@media (min-width:640px) and (max-width:999px) {
+  .bento .bento-hero { min-height: min(75vw, 640px); }
+}
