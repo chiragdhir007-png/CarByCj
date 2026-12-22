@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Started — Cars by CJ</title>
+  <meta name="description" content="Tell CJ what you need in about 3 minutes. No credit check. 1,000+ former daily rentals in stock for thousands less than new and 40+ lenders. Good, bad or no credit. Free, no obligation.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://maps.googleapis.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://maps.gstatic.com https://maps.googleapis.com; connect-src 'self' https:; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:title" content="Get Started — Cars by CJ">
+  <meta property="og:description" content="1,000+ ex-daily rentals, thousands less than new. Financing for every credit profile. 3-minute form, no credit check.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://carsbycj.ca/assets/img/og-carsbycj.png">
+  <meta property="og:url" content="https://carsbycj.ca/apply">
+  <link rel="canonical" href="https://carsbycj.ca/apply">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/apply.js" defer></script>
+</head>
+<body class="page-apply">
+<!-- Netlify Forms: field list for the pre-approval form (sent by assets/js/apply.js). Keep in sync with buildPayload(). -->
+<form name="pre-approval" data-netlify="true" netlify-honeypot="company_website" hidden aria-hidden="true">
+  <input name="company_website">
+  <input name="first_name">
+  <input name="last_name">
+  <input name="full_name">
+  <input name="email">
+  <input name="phone">
+  <input name="city">
+  <input name="province">
+  <input name="age">
+  <input name="housing_status">
+  <input name="housing_payment">
+  <input name="address_years">
+  <input name="address_months">
+  <input name="employer_name">
+  <input name="job_title">
+  <input name="income_source">
+  <input name="monthly_income">
+  <input name="income_years">
+  <input name="income_months">
+  <input name="monthly_budget">
+  <input name="vehicle_type">
+  <input name="credit_rating">
+  <input name="consent">
+  <input name="consent_text">
+  <input name="consent_at">
+  <input name="form">
+  <input name="page">
+  <input name="referrer_url">
+  <input name="language">
+  <input name="utm_source">
+  <input name="utm_medium">
+  <input name="utm_campaign">
+  <input name="utm_term">
+  <input name="utm_content">
+  <input name="gclid">
+  <input name="fbclid">
+</form>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+    <symbol id="i-rebuild" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+    <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></symbol>
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/></symbol>
+    <symbol id="v-car" viewBox="0 0 48 24"><path d="M5 17H3.8a.8.8 0 0 1-.8-.8v-3c0-.8.5-1.4 1.3-1.6l6.2-1.4 5-4.5c.6-.5 1.3-.7 2-.7h10.3c.8 0 1.5.3 2.1.8l4.6 4.4 6.9 1.3c.9.2 1.6 1 1.6 1.9v2.8a.8.8 0 0 1-.8.8H43"/><path d="M16 17h16"/><path d="M11.5 10.6h24.6"/><path d="M24 5.5v5.1"/><circle cx="10.5" cy="17" r="3.2"/><circle cx="37.5" cy="17" r="3.2"/></symbol>
+    <symbol id="v-truck" viewBox="0 0 48 24"><path d="M5 17H3.8a.8.8 0 0 1-.8-.8v-3.4c0-.7.5-1.3 1.2-1.5l6.3-1.7 3.8-4.4c.5-.6 1.2-.9 2-.9H25v7.6h18.2c.7 0 1.3.6 1.3 1.3v3a.8.8 0 0 1-.8.8H43"/><path d="M16 17h16"/><path d="M12.4 9.6H25"/><circle cx="10.5" cy="17" r="3.2"/><circle cx="37.5" cy="17" r="3.2"/></symbol>
+    <symbol id="v-suv" viewBox="0 0 48 24"><path d="M5 17H3.8a.8.8 0 0 1-.8-.8v-3.6c0-.7.4-1.3 1.1-1.5l5.6-1.8 3.9-4.7c.5-.6 1.2-.9 2-.9H40c.9 0 1.7.6 1.9 1.5L44 11.5c.3.4.5.9.5 1.4v3.3a.8.8 0 0 1-.8.8H43"/><path d="M16 17h16"/><path d="M10.6 9.5H43"/><path d="M27 4.6v4.9"/><circle cx="10.5" cy="17" r="3.2"/><circle cx="37.5" cy="17" r="3.2"/></symbol>
+    <symbol id="v-van" viewBox="0 0 48 24"><path d="M5 17H3.8a.8.8 0 0 1-.8-.8v-4.3c0-.5.2-1 .5-1.4l5.3-6.3c.4-.5 1-.8 1.7-.8h31c1.3 0 2.3 1 2.3 2.3v10.5a.8.8 0 0 1-.8.8H43"/><path d="M16 17h16"/><path d="M5.6 10.8h13.6"/><path d="M19.2 3.4v7.4"/><circle cx="10.5" cy="17" r="3.2"/><circle cx="37.5" cy="17" r="3.2"/></symbol>
+    <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#apply-form">Skip to the application</a>
+
+  <header class="apply-header">
+    <div class="container apply-header-inner">
+      <a class="brand" href="index.html"><img class="brand-logo" fetchpriority="high" src="assets/img/logo-carsbycj.png" alt="CarsbyCJ.ca — home" width="960" height="227"></a>
+      <div class="apply-header-meta">
+        <a class="header-phone" data-phone-wrap data-phone-link href="#" hidden></a>
+        <span class="secure-pill"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Secure application</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="apply-hero" aria-labelledby="apply-title">
+      <div class="container apply-layout">
+        <div class="apply-intro">
+          <p class="pill pill-dark"><span class="pill-dot" aria-hidden="true"></span>1,000+ former daily rentals in stock</p>
+          <h1 id="apply-title">Get your <span class="accent">options</span> in about 3 minutes.</h1>
+          <p class="apply-lead"><span class="lead-short">1,000+ ex-daily rentals for thousands less than new. Rates as low as <b class="lead-rate">5.49%*</b> O.A.C.</span><span class="lead-full">Good credit, bad credit or no credit yet. Choose from 1,000+ former daily rentals — thousands less than new — and CJ's in-dealership finance team will shop your file to 40+ lenders for the best rate you qualify for.</span></p>
+          <ul class="apply-checks">
+            <li class="check-rate"><span class="check-dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span>Rates as low as <b>5.49%*</b> O.A.C.</span></li>
+            <li><span class="check-dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span>1,000+ ex-daily rentals — thousands less than new</span></li>
+            <li><span class="check-dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><span>Access to 40+ lenders</span></li>
+            <li><span class="check-dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>Delivered across Ontario &amp; Quebec</li>
+            <li><span class="check-dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>All credit welcome</li>
+            <li><span class="check-dot"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>CJ reviews your file personally</li>
+          </ul>
+          <ul class="apply-trust">
+            <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>No credit check</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>Your info is never sold</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg>No SIN required</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form id="apply-form" class="apply-form" novalidate aria-describedby="form-progress-label">
+            <div class="progress">
+              <div class="progress-row">
+                <p class="progress-label" id="form-progress-label" aria-live="polite"><span data-step-count>Step 1 of 4</span> · <span data-step-name>Budget</span></p>
+                <p class="progress-pct" data-step-pct>0% complete</p>
+              </div>
+              <div class="progress-track" aria-hidden="true"><div class="progress-bar" data-progress-bar></div></div>
+            </div>
+
+            <div class="form-alert" data-form-alert role="alert" hidden>
+              <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
+              <div data-form-alert-text></div>
+            </div>
+
+            <!-- Honeypot: hidden from people, catches bots -->
+            <div class="hp" aria-hidden="true">
+              <label for="company_website">Leave this field empty</label>
+              <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <!-- STEP 1 — BUDGET -->
+            <div class="form-step" data-step="1" data-title="Budget">
+              <h2 class="step-title" tabindex="-1">What monthly payment works for you?</h2>
+              <p class="step-sub">Slide to a payment you're comfortable with. You can change it later.</p>
+
+              <div class="budget">
+                <p class="budget-value" aria-hidden="true"><span data-budget-out>$400</span><small>/mo</small></p>
+                <label class="sr-only" for="monthly_budget">Monthly payment</label>
+                <input type="range" id="monthly_budget" name="monthly_budget" min="150" max="800" step="25" value="400" aria-valuetext="$400 per month">
+                <div class="budget-scale" aria-hidden="true"><span>$150</span><span>$800+</span></div>
+              </div>
+
+              <p class="reassure"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>No credit check. No obligation. 100% free.</p>
+
+              <div class="work-with">
+                <p class="work-with-label">We work with</p>
+                <ul class="chips">
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Bad credit</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No credit</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Collections</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Bankruptcy</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Consumer proposal</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Late payments</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>New to Canada</li>
+                  <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Self-employed</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- STEP 2 — VEHICLE -->
+            <div class="form-step" data-step="2" data-title="Vehicle" hidden>
+              <h2 class="step-title" tabindex="-1">What are you looking to drive?</h2>
+              <p class="step-sub">Pick the type of vehicle you want.</p>
+              <fieldset class="field" data-group="vehicle_type" data-autoadvance>
+                <legend class="sr-only">Vehicle type</legend>
+                <div class="vehicle-tiles">
+                  <label class="vtile"><input type="radio" name="vehicle_type" value="car" required><span><svg class="v-icon" viewBox="0 0 48 24" aria-hidden="true"><use href="#v-car"/></svg>Car</span></label>
+                  <label class="vtile"><input type="radio" name="vehicle_type" value="truck"><span><svg class="v-icon" viewBox="0 0 48 24" aria-hidden="true"><use href="#v-truck"/></svg>Truck</span></label>
+                  <label class="vtile"><input type="radio" name="vehicle_type" value="suv"><span><svg class="v-icon" viewBox="0 0 48 24" aria-hidden="true"><use href="#v-suv"/></svg>SUV</span></label>
+                  <label class="vtile"><input type="radio" name="vehicle_type" value="van"><span><svg class="v-icon" viewBox="0 0 48 24" aria-hidden="true"><use href="#v-van"/></svg>Van</span></label>
+                </div>
+                <p class="error" id="vehicle_type-error" data-msg="Please choose a vehicle type."></p>
+              </fieldset>
+            </div>
+
+            <!-- STEP 3 — CONTACT -->
+            <div class="form-step" data-step="3" data-title="Contact" hidden>
+              <h2 class="step-title" tabindex="-1">Nice pick. Where do you live?</h2>
+              <p class="step-sub">Just your city and province.</p>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="city">City</label>
+                  <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="80" required aria-describedby="city-error">
+                  <p class="error" id="city-error" data-msg="Please enter your city."></p>
+                </div>
+                <div class="field">
+                  <label for="province">Province</label>
+                  <div class="select-wrap">
+                    <select id="province" name="province" autocomplete="address-level1" required aria-describedby="province-error">
+                      <option value="">Select…</option>
+                      <option value="ON">Ontario</option>
+                      <option value="QC">Quebec</option>
+                    </select>
+                    <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+                  </div>
+                  <p class="error" id="province-error" data-msg="Please choose your province."></p>
+                </div>
+              </div>
+
+              <hr class="form-divider">
+              <h3 class="subhead">Where should we send your options?</h3>
+
+              <div class="field">
+                <label for="full_name">Full name</label>
+                <input type="text" id="full_name" name="full_name" autocomplete="name" maxlength="120" required data-type="fullname" aria-describedby="full_name-error">
+                <p class="error" id="full_name-error" data-msg="Please enter your full name."></p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="email">Email</label>
+                  <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" required data-type="email" aria-describedby="email-error">
+                  <p class="error" id="email-error" data-msg="Please enter your email."></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel-national" inputmode="tel" maxlength="16" required data-type="phone" placeholder="(555) 555-5555" aria-describedby="phone-error">
+                  <p class="error" id="phone-error" data-msg="Please enter your phone number."></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4 — DETAILS -->
+            <div class="form-step" data-step="4" data-title="Details" hidden>
+              <h2 class="step-title" tabindex="-1">Last step — you're nearly there.</h2>
+              <p class="step-sub">A few details so lenders can find you the best rate.</p>
+
+              <div class="field">
+                <label for="age">Age</label>
+                <input type="text" id="age" name="age" inputmode="numeric" autocomplete="off" maxlength="3" required data-type="age" placeholder="e.g. 32" aria-describedby="age-error">
+                <p class="error" id="age-error" data-msg="Please enter your age."></p>
+              </div>
+
+              <fieldset class="field" data-group="credit_rating">
+                <legend>How would you rate your credit?</legend>
+                <div class="seg seg-5">
+                  <label class="tile"><input type="radio" name="credit_rating" value="excellent" required><span>Excellent</span></label>
+                  <label class="tile"><input type="radio" name="credit_rating" value="good"><span>Good</span></label>
+                  <label class="tile"><input type="radio" name="credit_rating" value="fair"><span>Fair</span></label>
+                  <label class="tile"><input type="radio" name="credit_rating" value="rebuilding"><span>Rebuilding</span></label>
+                  <label class="tile"><input type="radio" name="credit_rating" value="none_or_unsure"><span>Not sure</span></label>
+                </div>
+                <p class="error" id="credit_rating-error" data-msg="Please pick the closest one — an estimate is fine."></p>
+              </fieldset>
+
+              <fieldset class="field" data-group="housing_status">
+                <legend>Do you rent or own your home?</legend>
+                <div class="seg seg-3">
+                  <label class="tile"><input type="radio" name="housing_status" value="rent" required><span>Rent</span></label>
+                  <label class="tile"><input type="radio" name="housing_status" value="own"><span>Own</span></label>
+                  <label class="tile"><input type="radio" name="housing_status" value="family"><span>Live with family</span></label>
+                </div>
+                <p class="error" id="housing_status-error" data-msg="Please choose one."></p>
+              </fieldset>
+
+              <div class="field" data-show-when="housing_status=rent,own" hidden>
+                <label for="housing_payment" data-housing-label>Monthly rent</label>
+                <div class="input-affix">
+                  <span aria-hidden="true">$</span>
+                  <input type="text" id="housing_payment" name="housing_payment" inputmode="numeric" autocomplete="off" maxlength="7" required data-type="money" aria-describedby="housing_payment-error" disabled>
+                </div>
+                <p class="error" id="housing_payment-error" data-msg="Please enter your monthly payment."></p>
+              </div>
+
+              <fieldset class="field" data-pair="address_time">
+                <legend>How long have you lived there?</legend>
+                <div class="pair">
+                  <div class="select-wrap">
+                    <select name="address_years" aria-label="Years at this address" required aria-describedby="address_time-error" data-years></select>
+                    <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+                  </div>
+                  <div class="select-wrap">
+                    <select name="address_months" aria-label="Months at this address" required aria-describedby="address_time-error" data-months></select>
+                    <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+                  </div>
+                </div>
+                <p class="error" id="address_time-error" data-msg="Please choose years and months."></p>
+              </fieldset>
+
+              <hr class="form-divider">
+              <h3 class="subhead">Income</h3>
+
+              <div class="field">
+                <label for="income_source">Primary source of income</label>
+                <div class="select-wrap">
+                  <select id="income_source" name="income_source" required aria-describedby="income_source-error">
+                    <option value="">Select…</option>
+                    <option value="employed">Employed (full-time / part-time)</option>
+                    <option value="self_employed">Self-employed</option>
+                    <option value="contract">Contract / seasonal</option>
+                    <option value="retired">Retired / pension</option>
+                    <option value="disability">Disability / benefits</option>
+                    <option value="student">Student</option>
+                    <option value="not_working">Not currently working</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+                </div>
+                <p class="error" id="income_source-error" data-msg="Please choose your main source of income."></p>
+              </div>
+
+              <div class="field-row" data-show-when="income_source=employed,self_employed,contract" hidden>
+                <div class="field">
+                  <label for="employer_name" data-employer-label>Employer name</label>
+                  <input type="text" id="employer_name" name="employer_name" autocomplete="organization" maxlength="120" required aria-describedby="employer_name-error" disabled>
+                  <p class="error" id="employer_name-error" data-msg="Please enter your employer's name."></p>
+                </div>
+                <div class="field">
+                  <label for="job_title">Job title</label>
+                  <input type="text" id="job_title" name="job_title" autocomplete="organization-title" maxlength="120" required aria-describedby="job_title-error" disabled>
+                  <p class="error" id="job_title-error" data-msg="Please enter your job title."></p>
+                </div>
+              </div>
+
+              <fieldset class="field" data-pair="income_time">
+                <legend>How long have you had this income?</legend>
+                <div class="pair">
+                  <div class="select-wrap">
+                    <select name="income_years" aria-label="Years with this income" required aria-describedby="income_time-error" data-years></select>
+                    <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+                  </div>
+                  <div class="select-wrap">
+                    <select name="income_months" aria-label="Months with this income" required aria-describedby="income_time-error" data-months></select>
+                    <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg>
+                  </div>
+                </div>
+                <p class="error" id="income_time-error" data-msg="Please choose years and months."></p>
+              </fieldset>
+
+              <div class="field">
+                <label for="monthly_income">Monthly income before taxes</label>
+                <div class="input-affix">
+                  <span aria-hidden="true">$</span>
+                  <input type="text" id="monthly_income" name="monthly_income" inputmode="numeric" autocomplete="off" maxlength="9" required data-type="money" aria-describedby="monthly_income-error">
+                </div>
+                <p class="error" id="monthly_income-error" data-msg="Please enter your monthly income — an estimate is fine."></p>
+              </div>
+
+              <div class="consent-box">
+                <div class="check">
+                  <input type="checkbox" id="consent" name="consent" value="yes" required aria-describedby="consent-error">
+                  <label for="consent" data-consent-text>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. I confirm the information provided is accurate. Submitting this form is not a credit application and no credit check is done. I consent to being contacted by phone, text and email about my request. I can withdraw consent at any time. Message &amp; data rates may apply.</label>
+                </div>
+                <p class="error" id="consent-error" data-msg="Please check the box so we can review your application."></p>
+              </div>
+            </div>
+
+            <div class="form-nav">
+              <button class="btn-back" type="button" data-back hidden aria-label="Back to the previous step">
+                <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+              <button class="btn btn-primary btn-lg btn-next" type="submit" data-next>
+                <span class="spinner" aria-hidden="true"></span>
+                <span data-next-label>Continue</span>
+                <svg class="i i-next" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+            <p class="form-foot"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>Sent over an encrypted connection. Your information is never sold.</p>
+          </form>
+
+          <div class="form-success" data-form-success hidden>
+            <span class="success-icon"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span>
+            <h2 tabindex="-1" data-success-title>Application received.</h2>
+            <p>CJ will review your application personally and reach out soon to talk through your options — nothing goes to a lender before you've talked.</p>
+            <ul>
+              <li><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Watch for a call or text from us</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-file"/></svg>Have a recent pay stub ready if you can</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Below the form: motivation ===== -->
+    <section class="apply-stats" aria-label="At a glance">
+      <div class="container">
+        <ul class="stat-band">
+          <li><b>40+</b><span>lenders competing for your approval</span></li>
+          <li><b>1,000+</b><span>former daily rentals in stock</span></li>
+          <li><b class="band-rate">5.49%<sup>*</sup></b><span>rates as low as, on approved credit</span></li>
+          <li><span class="band-icon"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><span>about 3 minutes to apply</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Former daily rentals: the offer -->
+    <section class="section section-soft" id="ex-rental" aria-labelledby="exrental-title">
+      <div class="container journey">
+        <div class="journey-copy">
+          <p class="kicker">Former daily rentals</p>
+          <h2 id="exrental-title">Why pay new? Drive one for thousands less.</h2>
+          <p class="section-sub">A former daily rental has already taken the steepest drop in value a new car takes — so you get a late-model vehicle for thousands less than buying the same one brand new. With 1,000+ in stock at all times, there's one that fits your approval.</p>
+          <ul class="journey-points">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>1,000+ cars in stock, all the time</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Rates as low as 5.49%* O.A.C.</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Financing from 40+ lenders, every credit profile</li>
+          </ul>
+        </div>
+
+        <div class="stock-visual" role="img" aria-label="Illustration: a former daily rental costs thousands less than the same vehicle bought brand new. Rates as low as 5.49% on approved credit, with over 1,000 cars in stock.">
+          <div class="compare-card" aria-hidden="true">
+            <div class="cc-head"><span class="cc-label">Same car, two price tags</span><span class="tag">Example</span></div>
+            <div class="cc-row">
+              <div class="cc-row-top"><span class="cc-name"><svg class="cc-car" viewBox="0 0 48 24"><use href="#v-car"/></svg>Brand new</span><span class="cc-muted">Full sticker price</span></div>
+              <span class="cc-bar cc-bar-new"><i></i></span>
+            </div>
+            <div class="cc-row">
+              <div class="cc-row-top"><span class="cc-name cc-name-strong"><svg class="cc-car" viewBox="0 0 48 24"><use href="#v-car"/></svg>Ex-daily rental</span><span class="cc-save">Thousands less</span></div>
+              <span class="cc-bar cc-bar-rental"><i></i></span>
+            </div>
+            <ul class="cc-points">
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Late-model vehicles</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Every credit profile welcome</li>
+              <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Financing from 40+ lenders</li>
+            </ul>
+          </div>
+          <div class="float-card rate-card" aria-hidden="true">
+            <span class="rc-icon"><svg class="i" aria-hidden="true"><use href="#i-percent"/></svg></span>
+            <span><small>Rates as low as</small><b>5.49%*</b><small>O.A.C.</small></span>
+          </div>
+          <div class="float-card count-card" aria-hidden="true">
+            <span class="ct-icon"><svg class="cc-car" viewBox="0 0 48 24"><use href="#v-car"/></svg></span>
+            <span><b>1,000+</b><small>cars in stock now</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="climb-title">
+      <div class="container journey">
+        <div class="journey-copy">
+          <p class="kicker">Your score can climb from here</p>
+          <h2 id="climb-title">Start where you are. Finish somewhere better.</h2>
+          <p class="section-sub">Bruised credit is more common than you think. An affordable car loan paid on time is reported to Equifax® and TransUnion® — and can help rebuild your score with every payment.</p>
+          <ul class="journey-points">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Payments that fit your budget</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Reported to both credit bureaus</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Better options when you're ready to trade up</li>
+          </ul>
+        </div>
+
+        <figure class="journey-card" data-animate>
+          <div class="jc-head">
+            <div>
+              <p class="jc-label">Example credit journey</p>
+              <p class="jc-value"><span data-count-from="575" data-count-to="694">694</span> <span class="jc-chip"><svg class="i" aria-hidden="true"><use href="#i-up-right"/></svg>+119</span></p>
+            </div>
+            <span class="tag">24 months</span>
+          </div>
+          <div class="jc-chart" role="img" aria-label="Example chart: credit score rising from 575 at approval to 694 after 24 months of on-time payments">
+            <svg viewBox="0 0 640 280" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="g-journey-apply" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="#2BB673" stop-opacity=".22"/><stop offset="1" stop-color="#2BB673" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="jc-grid">
+                <line x1="0" x2="640" y1="64" y2="64"/><line x1="0" x2="640" y1="108" y2="108"/>
+                <line x1="0" x2="640" y1="152" y2="152"/><line x1="0" x2="640" y1="196" y2="196"/>
+              </g>
+              <path class="trend-area" d="M40 174 L112.5 167.8 L185 147.6 L257.5 133.5 L330 116.8 L402.5 106.2 L475 92.2 L547.5 80.7 L620 69.3 L620 280 L40 280 Z" fill="url(#g-journey-apply)"/>
+              <path class="trend-line" d="M40 174 L112.5 167.8 L185 147.6 L257.5 133.5 L330 116.8 L402.5 106.2 L475 92.2 L547.5 80.7 L620 69.3" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span class="jc-dot jc-dot-start" aria-hidden="true"></span>
+            <span class="jc-dot jc-dot-end" aria-hidden="true"></span>
+            <span class="jc-note jc-note-start" aria-hidden="true">575 · Approved</span>
+            <span class="jc-note jc-note-end" aria-hidden="true">694</span>
+          </div>
+          <div class="jc-axis" aria-hidden="true"><span>Approval</span><span>6 mo</span><span>12 mo</span><span>18 mo</span><span>24 mo</span></div>
+          <figcaption>Illustrative example only. Individual results vary.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-soft" aria-labelledby="forward-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">No situation is a dead end</p>
+          <h2 id="forward-title">Whatever your story, there's a way forward.</h2>
+        </div>
+        <ul class="forward-grid">
+          <li class="forward-card">
+            <span class="b-icon"><svg class="i" aria-hidden="true"><use href="#i-rebuild"/></svg></span>
+            <h3>Bankruptcy or consumer proposal</h3>
+            <p>Lenders who specialize in fresh starts and look at your situation today.</p>
+            <span class="fw-chip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Options available</span>
+          </li>
+          <li class="forward-card">
+            <span class="b-icon"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <h3>New to Canada</h3>
+            <p>Programs built for newcomers, work-permit holders and students with little Canadian credit.</p>
+            <span class="fw-chip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Options available</span>
+          </li>
+          <li class="forward-card">
+            <span class="b-icon"><svg class="i" aria-hidden="true"><use href="#i-trend"/></svg></span>
+            <h3>Late payments or collections</h3>
+            <p>We look at where you are today, not just where you've been.</p>
+            <span class="fw-chip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Options available</span>
+          </li>
+          <li class="forward-card">
+            <span class="b-icon"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span>
+            <h3>First car, no credit yet</h3>
+            <p>Your first vehicle loan can be the start of a strong credit history.</p>
+            <span class="fw-chip"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Options available</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section keys-cta-wrap" aria-labelledby="keys-title">
+      <div class="container">
+        <div class="keys-cta">
+          <span class="keys-icon" aria-hidden="true"><svg class="i"><use href="#i-key"/></svg></span>
+          <span class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <h2 id="keys-title">Next stop: your keys.</h2>
+          <p>Handing over the keys is CJ's favourite part of the job. Three minutes is all it takes to get there.</p>
+          <a class="btn btn-accent btn-lg" href="#apply-form" data-scroll-to-form>Start my application <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- "Powered by" partner band goes here once CJ supplies partner logos (with permission). -->
+  </main>
+
+  <footer class="apply-footer">
+    <div class="container">
+      <p>*Rates as low as 5.49% are on approved credit (O.A.C.). Your rate, term and payment depend on your credit profile, the vehicle and the lender. Example only: $25,000 financed over 72 months at 5.49% APR = $408.33/month; total cost of borrowing $4,399.77; total amount repayable $29,399.77. Assumes no down payment, trade-in or additional fees; taxes and licensing extra. This is just an example: every rate, term and payment plan depends on your credit situation, the vehicle and the lender. Savings versus new vary by vehicle.</p>
+      <p>All financing is subject to credit approval (O.A.C.). Rates, terms and down payment requirements vary by lender, vehicle and credit profile. Equifax® and TransUnion® are trademarks of their respective owners; Cars by CJ is not affiliated with either credit bureau.</p>
+            <p><a href="privacy.html">Privacy Policy</a> · <a href="index.html">Back to home</a> · © <span data-year>2026</span> Cars by CJ</p>
+    </div>
+  </footer>
+</body>
+</html>
