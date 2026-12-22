@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 450">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#07306e"/><stop offset="1" stop-color="#62cfba"/></linearGradient>
+    <linearGradient id="paint" x2="0" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#edfaff"/><stop offset="1" stop-color="#81abc9"/></linearGradient>
+    <path id="pine" d="M0 0l-14 40h6l-13 28h10l-17 32h56L11 68h10L8 40h6Z"/>
+    <g id="wheel"><circle r="34" fill="#061b39"/><circle r="22" fill="#a5c5de"/><circle r="15" fill="#153858" stroke="white" stroke-width="8" stroke-dasharray="4 12"/><circle r="5" fill="white"/></g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v450H0z"/>
+  <circle cx="318" cy="133" r="75" fill="#fff4cc"/>
+  <path fill="#377b92" d="M0 159Q67 108 174 169T363 168L480 99V300H0Z"/>
+  <path fill="#136873" d="M0 116Q90 145 202 202T480 146V300H0Z"/>
+  <path fill="#9ee4d2" d="M0 222H480V315H0z"/>
+  <path stroke="white" opacity=".7" stroke-width="3" d="M250 230h122m-67 8h35m-66 6h37"/>
+  <g fill="#0a4356"><use href="#pine" transform="translate(45 51) scale(2.6)"/><use href="#pine" transform="translate(112 123) scale(1.7)"/><use href="#pine" transform="translate(165 178)"/><use href="#pine" transform="translate(446 99) scale(2)"/><use href="#pine" transform="translate(395 171)"/></g>
+  <path fill="#2bb673" d="M0 238L480 293V450H0Z"/>
+  <path fill="#092953" d="M0 267L480 306V450H0Z"/>
+  <path stroke="#9bd5e1" stroke-width="6" d="M0 384l96 6m65 5 152 10m85 6 82 6"/>
+  <ellipse cx="240" cy="352" rx="194" ry="14" fill="#041932"/>
+  <path fill="url(#paint)" d="M54 324l7-48 27-50q65-12 160-5 26 2 78 48l68 13q27 5 26 49l-12 7H68Z"/>
+  <path fill="#12385b" d="M78 267l18-33 52-4-5 37Zm83-37h65v37h-70Zm77 0q26 0 72 37h-72Z"/>
+  <path fill="#366688" d="M167 230h36l-30 37h-17zm88 5 38 24-29 8h-26Z"/>
+  <path fill="#0b2543" d="M55 317h362v17H55z"/>
+  <path fill="#ff7057" d="M60 280h28l8 11H59z"/>
+  <path fill="white" d="M363 284l41 4 10 12h-36Z"/>
+  <path stroke="#638cac" stroke-width="4" d="M197 279h18m27 0h18m-21-5v42"/>
+  <use href="#wheel" x="129" y="324"/><use href="#wheel" x="348" y="324"/>
+</svg>

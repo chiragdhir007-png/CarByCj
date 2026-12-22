@@ -358,14 +358,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (min-width: 1000px) { .journey { grid-template-columns: 1fr 1.15fr; gap: 72px; } }
 
 /* About */
+.about-drive { display:block; width:100%; max-width:480px; height:auto; margin:auto; border-radius:var(--r-xl); box-shadow:var(--shadow-lg); }
 .about { display: grid; gap: 40px; align-items: center; }
-.portrait { position: relative; margin: 0; max-width: 300px; }
-.portrait-placeholder { aspect-ratio: 5 / 6; border-radius: var(--r-xl); background: radial-gradient(circle at 70% 20%, rgba(43, 182, 115, .25), transparent 55%), linear-gradient(160deg, var(--ink-2), var(--night)); display: grid; place-items: center; }
-.portrait-placeholder span { font-family: var(--font-display); font-weight: 800; font-size: 4.5rem; color: #fff; letter-spacing: -0.04em; }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; object-position: 50% 20%; border-radius: var(--r-xl); background: var(--ink-2); box-shadow: var(--shadow-lg); }
-.portrait-badge { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; background: #fff; border-radius: var(--r); padding: 10px 14px; box-shadow: var(--shadow); }
-.portrait-badge b { font-size: .9375rem; }
-.portrait-badge span { font-size: .8125rem; color: var(--muted); }
 .about-copy h2 { margin-bottom: 20px; }
 .about-copy > p:not(.kicker) { color: var(--muted); font-size: 1.0625rem; max-width: 38rem; }
 .stats { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 32px; }
@@ -373,7 +367,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .stats b { font-family: var(--font-display); font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; }
 .stats span { font-size: .875rem; color: var(--muted); }
 @media (min-width: 640px) { .stats { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 900px) { .about { grid-template-columns: 5fr 7fr; gap: 72px; } .portrait { max-width: 420px; } }
+@media (min-width: 900px) { .about { grid-template-columns: 5fr 7fr; gap: 72px; } }
 
 /* Security */
 .secure-card { position: relative; overflow: hidden; background: var(--night); color: var(--on-night); border-radius: var(--r-xl); padding: 32px 24px; }
@@ -439,8 +433,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .footer-links a:hover { color: var(--accent-light); }
 .footer-label { font-size: .8125rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
 .footer-contact a { color: #fff; font-weight: 600; font-size: 1.125rem; text-decoration: none; }
+.footer-contact .footer-social { display:flex; align-items:center; gap:8px; margin-top:12px; font-size:1rem; }
+.footer-contact a:hover { color:var(--accent-light); }
 .footer-legal { padding-top: 24px; display: grid; gap: 12px; font-size: .8125rem; line-height: 1.6; }
-@media (min-width: 860px) { .footer-grid { grid-template-columns: 2fr 2fr 1fr; align-items: start; } .footer-links { padding-top: 6px; } }
+@media (min-width: 860px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; align-items: start; } .footer-links { flex-direction:column; align-items:flex-start; } }
 
 /* Mobile sticky CTA */
 .mobile-cta {
@@ -961,9 +957,6 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
 @media (min-width: 768px) { .bureau-word { font-size: 1.5rem; } }
 .strip .stat-row { margin-top: 22px; }
 
-/* Photo placeholder for the About section */
-.portrait-placeholder { width: 100%; box-shadow: var(--shadow-lg); }
-.portrait-placeholder small { position: absolute; top: 16px; left: 16px; font-size: .75rem; font-weight: 600; color: var(--on-night-muted); }
 
 /* =========================================================
    Stock hero — former daily rentals (first section on the homepage)
