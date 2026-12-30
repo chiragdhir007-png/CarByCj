@@ -21,48 +21,10 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/config.js" defer></script>
   <script src="assets/js/main.js" defer></script>
-  <script src="assets/js/apply.js" defer></script>
+  <script src="assets/js/apply.js?v=3" defer></script>
 </head>
 <body class="page-apply">
-<!-- Netlify Forms: field list for the pre-approval form (sent by assets/js/apply.js). Keep in sync with buildPayload(). -->
-<form name="pre-approval" data-netlify="true" netlify-honeypot="company_website" hidden aria-hidden="true">
-  <input name="company_website">
-  <input name="first_name">
-  <input name="last_name">
-  <input name="full_name">
-  <input name="email">
-  <input name="phone">
-  <input name="city">
-  <input name="province">
-  <input name="age">
-  <input name="housing_status">
-  <input name="housing_payment">
-  <input name="address_years">
-  <input name="address_months">
-  <input name="employer_name">
-  <input name="job_title">
-  <input name="income_source">
-  <input name="monthly_income">
-  <input name="income_years">
-  <input name="income_months">
-  <input name="monthly_budget">
-  <input name="vehicle_type">
-  <input name="credit_rating">
-  <input name="consent">
-  <input name="consent_text">
-  <input name="consent_at">
-  <input name="form">
-  <input name="page">
-  <input name="referrer_url">
-  <input name="language">
-  <input name="utm_source">
-  <input name="utm_medium">
-  <input name="utm_campaign">
-  <input name="utm_term">
-  <input name="utm_content">
-  <input name="gclid">
-  <input name="fbclid">
-</form>
+
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -133,7 +95,7 @@
         </div>
 
         <div class="form-card">
-          <form id="apply-form" class="apply-form" novalidate aria-describedby="form-progress-label">
+          <form id="apply-form" method="post" action="/api/apply" class="apply-form" novalidate aria-describedby="form-progress-label">
             <div class="progress">
               <div class="progress-row">
                 <p class="progress-label" id="form-progress-label" aria-live="polite"><span data-step-count>Step 1 of 4</span> · <span data-step-name>Budget</span></p>

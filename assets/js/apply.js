@@ -24,12 +24,9 @@
   var successBox = $('[data-form-success]');
   var formCard = $('.form-card');
   var current = 0;
-  var startedAt = 0;
   var submitting = false;
   var LAST_LABEL = 'Send to CJ';
 
-  form.addEventListener('focusin', function () { if (!startedAt) startedAt = Date.now(); }, { once: true });
-  form.addEventListener('pointerdown', function () { if (!startedAt) startedAt = Date.now(); }, { once: true });
 
   /* ---------- Years / months selects ---------- */
   $$('select[data-years]', form).forEach(function (s) {
@@ -504,14 +501,13 @@
     nextLabel.textContent = on ? 'Submitting securely…' : LAST_LABEL;
   }
 
-  function showSuccess(firstName, accepted) {
+  function showSuccess(firstName) {
     form.hidden = true;
     successBox.hidden = false;
     var title = $('[data-success-title]', successBox);
     title.textContent = firstName ? 'Thanks, ' + firstName + '! We got your details.' : 'Thanks! We got your details.';
     formCard.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     title.focus({ preventScroll: true });
-    if (!accepted) return;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'lead_submitted', form: 'pre-approval-v2' });
   }
@@ -520,46 +516,10 @@
     return CFG.phoneDisplay && CFG.phoneHref ? ' or call us at <a href="' + CFG.phoneHref + '">' + CFG.phoneDisplay + '</a>' : '';
   }
 
-  // Netlify Forms: flatten the payload into the fields of the hidden "pre-approval" form in apply.html
-  function toNetlifyForm(payload) {
-    var flat = { 'form-name': 'pre-approval' };
-    Object.keys(payload.lead).forEach(function (k) {
-      var v = payload.lead[k];
-      flat[k] = v === true ? 'yes' : v === false ? 'no' : (v == null ? '' : String(v));
-    });
-    flat.consent_text = payload.consent.text;
-    flat.consent_at = payload.consent.at;
-    flat.form = payload.meta.form;
-    flat.page = payload.meta.page;
-    flat.referrer_url = payload.meta.referrer || '';
-    flat.language = payload.meta.language || '';
-    var attr = payload.meta.attribution || {};
-    Object.keys(attr).forEach(function (k) { flat[k] = String(attr[k]); });
-    return new URLSearchParams(flat).toString();
-  }
-
   function send(payload) {
-    if (CFG.endpoint === 'netlify') {
-      var c = 'AbortController' in window ? new AbortController() : null;
-      var t = c ? setTimeout(function () { c.abort(); }, CFG.timeoutMs || 15000) : null;
-      return fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: toNetlifyForm(payload),
-        signal: c ? c.signal : undefined
-      }).then(function (res) {
-        if (t) clearTimeout(t);
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res;
-      }, function (err) { if (t) clearTimeout(t); throw err; });
-    }
-    if (!CFG.endpoint) {
-      console.info('[Cars by CJ] Demo mode: no CRM endpoint set in assets/js/config.js. Payload that would be sent:', payload);
-      return new Promise(function (resolve) { setTimeout(resolve, 900); });
-    }
-    var controller = 'AbortController' in window ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, CFG.timeoutMs || 15000) : null;
-    return fetch(CFG.endpoint, {
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, CFG.timeoutMs || 15000);
+    return fetch('/api/apply', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload),
@@ -569,7 +529,9 @@
     }).then(function (res) {
       if (timer) clearTimeout(timer);
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res;
+      return res.json().then(function (result) {
+        if (!result || result.saved !== true) throw new Error('Missing receipt');
+      });
     }, function (err) {
       if (timer) clearTimeout(timer);
       throw err;
@@ -583,14 +545,16 @@
     if (current < steps.length - 1) { showStep(current + 1, true); return; }
 
     var payload = buildPayload();
-    var bot = $('#company_website').value !== '' || (startedAt && Date.now() - startedAt < 5000);
-    if (bot) { showSuccess(payload.lead.first_name); return; }
+    if ($('#company_website').value) {
+      showAlert('Please leave the website field blank and try again' + phoneFallback() + '.');
+      return;
+    }
 
     hideAlert();
     setLoading(true);
     send(payload).then(function () {
       setLoading(false);
-      showSuccess(payload.lead.first_name, !!CFG.endpoint);
+      showSuccess(payload.lead.first_name);
     }).catch(function (err) {
       setLoading(false);
       var timedOut = err && err.name === 'AbortError';
