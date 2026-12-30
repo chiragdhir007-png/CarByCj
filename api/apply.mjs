@@ -64,5 +64,25 @@ export default async function handler(req,res) {
     console.error('Private lead storage failed');
     return fail(503);
   }
+  // An alert failure must never turn a saved lead into a failed submission.
+  const topic = process.env.NTFY_TOPIC;
+  if (topic && /^[a-f0-9]{30}$/.test(topic)) {
+    try {
+      const response = await fetch('https://ntfy.sh/', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        redirect: 'error',
+        signal: AbortSignal.timeout(3500),
+        body: JSON.stringify({
+          topic,
+          title: 'Cars by CJ',
+          message: 'New financing inquiry saved. Check your private Vercel storage.'
+        })
+      });
+      if (!response.ok) console.warn('Push notification failed', response.status);
+    } catch {
+      console.warn('Push notification unavailable');
+    }
+  }
   return res.status(201).json({saved:true});
 }
